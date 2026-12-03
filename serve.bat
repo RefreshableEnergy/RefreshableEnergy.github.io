@@ -30,21 +30,25 @@ echo  Press Ctrl+C to stop the server.
 echo ============================================================
 echo.
 
+REM python -m http.server listens with a backlog of 5, so parallel script
+REM loads get reset and app.js never loads. Queue 128 instead.
+set "PYCODE=import sys; from http.server import ThreadingHTTPServer as T, SimpleHTTPRequestHandler as H; S=type('S',(T,),{'request_queue_size':128}); S(('0.0.0.0', int(sys.argv[1])), H).serve_forever()"
+
 where py >nul 2>nul
 if %ERRORLEVEL%==0 (
-  py -3 -m http.server %PORT% --bind 0.0.0.0
+  py -3 -c "!PYCODE!" %PORT%
   goto :eof
 )
 
 where python >nul 2>nul
 if %ERRORLEVEL%==0 (
-  python -m http.server %PORT% --bind 0.0.0.0
+  python -c "!PYCODE!" %PORT%
   goto :eof
 )
 
 where python3 >nul 2>nul
 if %ERRORLEVEL%==0 (
-  python3 -m http.server %PORT% --bind 0.0.0.0
+  python3 -c "!PYCODE!" %PORT%
   goto :eof
 )
 

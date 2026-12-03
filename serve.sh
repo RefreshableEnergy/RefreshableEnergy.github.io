@@ -50,10 +50,22 @@ echo ""
 
 cd "$DIR"
 
+# python -m http.server listens with a backlog of 5, so a page that
+# requests many scripts at once drops connections and app.js never loads.
+serve_python() {
+  exec "$1" -c '
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+class Server(ThreadingHTTPServer):
+    request_queue_size = 128
+import sys
+Server(("0.0.0.0", int(sys.argv[1])), SimpleHTTPRequestHandler).serve_forever()
+' "$PORT"
+}
+
 if command -v python3 >/dev/null 2>&1; then
-  exec python3 -m http.server "$PORT" --bind 0.0.0.0
+  serve_python python3
 elif command -v python >/dev/null 2>&1; then
-  exec python -m http.server "$PORT" --bind 0.0.0.0
+  serve_python python
 elif command -v node >/dev/null 2>&1; then
   exec node -e '
 const http = require("http");

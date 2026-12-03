@@ -2,9 +2,1181 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Home dashboard key host</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesla Energy — UK Growth &amp; Partnerships Portal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/tesla-t-icon.svg">
+  <link rel="apple-touch-icon" href="assets/tesla-t-icon.svg">
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <p>Home dashboard key host</p>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Portal navigation">
+      <div class="sidebar-brand">
+        <a href="#dashboard" class="brand-logo-link" title="Back to Dashboard">
+          <img src="assets/tesla-energy-banner.svg" alt="Tesla Energy" class="brand-banner">
+        </a>
+        <div class="brand-subtitle">UK Growth &amp; Partnerships Portal</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Overview</div>
+          <button type="button" class="nav-item active" data-view="dashboard">
+            <span class="nav-dot"></span>Dashboard
+          </button>
+          <button type="button" class="nav-item" data-view="routes">
+            <span class="nav-dot"></span>Routes to Market
+          </button>
+          <button type="button" class="nav-item" data-view="projects">
+            <span class="nav-dot"></span>Projects
+          </button>
+          <button type="button" class="nav-item" data-view="pipeline">
+            <span class="nav-dot"></span>Pipeline
+          </button>
+          <button type="button" class="nav-item" data-view="calendar">
+            <span class="nav-dot"></span>Milestones
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Directory &amp; Channel</div>
+          <button type="button" class="nav-item" data-view="accounts">
+            <span class="nav-dot"></span>Key Accounts
+          </button>
+          <button type="button" class="nav-item" data-view="companies">
+            <span class="nav-dot"></span>Companies &amp; Prospects
+          </button>
+          <button type="button" class="nav-item" data-view="installers">
+            <span class="nav-dot"></span>Certified Installers
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">UK Markets</div>
+          <button type="button" class="nav-item" data-view="market" data-market-category="new-build">
+            <span class="nav-dot"></span>New Build
+          </button>
+          <button type="button" class="nav-item" data-view="market" data-market-category="social-housing">
+            <span class="nav-dot"></span>Social Housing
+          </button>
+          <button type="button" class="nav-item" data-view="market" data-market-category="retailers">
+            <span class="nav-dot"></span>Retailers
+          </button>
+          <button type="button" class="nav-item" data-view="market" data-market-category="energy-providers">
+            <span class="nav-dot"></span>Energy Providers
+          </button>
+          <button type="button" class="nav-item" data-view="market" data-market-category="telecoms">
+            <span class="nav-dot"></span>Telecoms
+          </button>
+          <button type="button" class="nav-item" data-view="market" data-market-category="motors-b2b">
+            <span class="nav-dot"></span>Motors B2B
+          </button>
+          <button type="button" class="nav-item" data-view="market" data-market-category="distributors">
+            <span class="nav-dot"></span>Distributors
+          </button>
+          <button type="button" class="nav-item" data-view="market" data-market-category="dnos">
+            <span class="nav-dot"></span>DNO
+          </button>
+          <button type="button" class="nav-item" data-view="market" data-market-category="warmer-homes">
+            <span class="nav-dot"></span>Warmer Homes Plan
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-currency">
+          <label for="currency-select">Currency</label>
+          <select id="currency-select" aria-label="Display currency">
+            <option value="GBP" selected>GBP (£) · UK Sterling</option>
+            <option value="USD">USD ($) · US Dollar</option>
+            <option value="EUR">EUR (€) · Euro</option>
+            <option value="CAD">CAD ($) · Canadian Dollar</option>
+            <option value="AUD">AUD ($) · Australian Dollar</option>
+            <option value="CHF">CHF · Swiss Franc</option>
+            <option value="JPY">JPY (¥) · Japanese Yen</option>
+            <option value="NOK">NOK (kr) · Norwegian Krone</option>
+            <option value="SEK">SEK (kr) · Swedish Krona</option>
+            <option value="DKK">DKK (kr) · Danish Krone</option>
+          </select>
+        </div>
+        <div id="team-status" class="team-status">Ready</div>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-heading">
+          <h1 id="view-title">Dashboard</h1>
+          <p id="view-subtitle" class="topbar-subtitle">Current targets, pipeline, certified installers, and key account growth</p>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="search-wrap">
+            <input type="search" id="global-search" placeholder="Search accounts, projects, installers…" autocomplete="off" aria-label="Search portal">
+          </div>
+
+          <div class="product-filter-dropdown" id="product-filters">
+            <button type="button" class="btn secondary sm" id="product-filter-btn" aria-expanded="false" aria-haspopup="true">
+              <span id="product-filter-summary">All products</span>
+              <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="dropdown-panel" id="product-filter-panel" hidden>
+              <div class="dropdown-panel-head">
+                <strong>Filter products</strong>
+                <div class="dropdown-panel-quick">
+                  <button type="button" class="linkish" id="product-filter-all">All</button>
+                  <button type="button" class="linkish" id="product-filter-none">None</button>
+                </div>
+              </div>
+              <div class="dropdown-checks">
+                <label><input type="checkbox" value="Powerwall" checked> Powerwall</label>
+                <label><input type="checkbox" value="Wall Connector" checked> Wall Connector</label>
+                <label><input type="checkbox" value="Tesla Electric" checked> Tesla Electric</label>
+                <label><input type="checkbox" value="VPP" checked> VPP</label>
+                <label><input type="checkbox" value="Motors" checked> Motors</label>
+                <label><input type="checkbox" value="Full Ecosystem" checked> Full Ecosystem</label>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn secondary sm" id="new-account-btn">+ Company</button>
+          <button type="button" class="btn primary sm" id="new-project-btn">+ Project</button>
+
+          <div class="topbar-data-menu">
+            <button type="button" class="btn ghost sm" id="data-menu-btn" aria-expanded="false" aria-haspopup="true">Data ▾</button>
+            <div class="dropdown-panel dropdown-right" id="data-menu-panel" hidden>
+              <button type="button" class="menu-item" id="sync-team-btn">Sync team data</button>
+              <button type="button" class="menu-item" id="share-team-btn">Team share &amp; settings</button>
+              <hr class="menu-sep">
+              <button type="button" class="menu-item" id="export-btn">Export JSON backup</button>
+              <label class="menu-item menu-file-label">
+                Import JSON backup
+                <input type="file" id="import-input" accept=".json,application/json" hidden>
+              </label>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="view active" id="view-dashboard"></section>
+        <section class="view" id="view-routes"></section>
+        <section class="view" id="view-projects"></section>
+        <section class="view" id="view-accounts"></section>
+        <section class="view" id="view-companies"></section>
+        <section class="view" id="view-installers"></section>
+        <section class="view" id="view-pipeline"></section>
+        <section class="view" id="view-calendar"></section>
+        <section class="view" id="view-market"></section>
+
+        <!-- In-page workspace for CRM forms -->
+        <section class="view" id="view-workspace">
+          <div class="workspace-shell">
+            <div class="workspace-bar">
+              <button type="button" class="btn secondary sm" id="workspace-back-btn">← Back</button>
+              <div>
+                <h2 id="workspace-title" class="workspace-heading">Workspace</h2>
+                <p id="workspace-subtitle" class="muted small"></p>
+              </div>
+            </div>
+            <div id="workspace-form-host"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating popup for offline installer map -->
+  <div id="installer-map-popup" class="uk-map-popup" hidden></div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== MODALS & FORM HOMES ==================== -->
+
+  <!-- Project Modal -->
+  <dialog id="project-modal" class="modal">
+    <div id="project-form-home">
+      <form id="project-form" class="modal-card">
+        <input type="hidden" name="id" value="">
+        <div class="modal-header">
+          <h2 id="project-modal-title">New project</h2>
+          <button type="button" class="btn ghost sm" data-close="project-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <label class="field span-2">
+              <span>Project name *</span>
+              <input type="text" name="name" required placeholder="e.g. National Housebuilder PW3 Attach Programme">
+            </label>
+            <label class="field">
+              <span>Key account *</span>
+              <select name="accountId" id="project-account-select" required></select>
+            </label>
+            <label class="field">
+              <span>Product line</span>
+              <select name="product">
+                <option value="Powerwall">Powerwall</option>
+                <option value="Wall Connector">Wall Connector</option>
+                <option value="Tesla Electric">Tesla Electric</option>
+                <option value="VPP">VPP</option>
+                <option value="Motors">Motors</option>
+                <option value="Full Ecosystem">Full Ecosystem</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Project type</span>
+              <select name="type">
+                <option value="Growth">Growth</option>
+                <option value="Partnership">Partnership</option>
+                <option value="Pilot">Pilot</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Enablement">Enablement</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Pipeline stage</span>
+              <select name="stage">
+                <option value="Identify">Identify</option>
+                <option value="Engage">Engage</option>
+                <option value="Propose">Propose</option>
+                <option value="Negotiate">Negotiate</option>
+                <option value="Commit">Commit</option>
+                <option value="Launch">Launch</option>
+                <option value="Scale">Scale</option>
+                <option value="On Hold">On Hold</option>
+                <option value="Won">Won</option>
+                <option value="Lost">Lost</option>
+              </select>
+            </label>
+            <label class="field">
+              <span id="project-value-label">Potential value (GBP)</span>
+              <input type="number" name="value" min="0" step="100" placeholder="0">
+            </label>
+            <label class="field">
+              <span>Probability (%)</span>
+              <input type="number" name="probability" min="0" max="100" value="50">
+            </label>
+            <label class="field">
+              <span>Priority</span>
+              <select name="priority">
+                <option value="P1">P1 — Critical</option>
+                <option value="P2" selected>P2 — High</option>
+                <option value="P3">P3 — Standard</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Owner</span>
+              <input type="text" name="owner" placeholder="Account / project lead">
+            </label>
+            <label class="field">
+              <span>Partner / third party</span>
+              <input type="text" name="partner" placeholder="Optional delivery partner">
+            </label>
+            <label class="field">
+              <span>Region</span>
+              <input type="text" name="region" placeholder="UK / National / South East">
+            </label>
+            <label class="field">
+              <span>Target close date</span>
+              <input type="date" name="targetClose">
+            </label>
+            <label class="field">
+              <span>Route to market</span>
+              <select name="routeId" id="project-route-select"></select>
+            </label>
+            <div class="field span-2">
+              <span>UK Market categories</span>
+              <div class="check-grid">
+                <label><input type="checkbox" name="marketCategories" value="new-build"> New Build</label>
+                <label><input type="checkbox" name="marketCategories" value="social-housing"> Social Housing</label>
+                <label><input type="checkbox" name="marketCategories" value="retailers"> Retailers</label>
+                <label><input type="checkbox" name="marketCategories" value="energy-providers"> Energy Providers</label>
+                <label><input type="checkbox" name="marketCategories" value="telecoms"> Telecoms</label>
+                <label><input type="checkbox" name="marketCategories" value="motors-b2b"> Motors B2B</label>
+                <label><input type="checkbox" name="marketCategories" value="distributors"> Distributors</label>
+                <label><input type="checkbox" name="marketCategories" value="dnos"> DNO</label>
+                <label><input type="checkbox" name="marketCategories" value="warmer-homes"> Warmer Homes Plan</label>
+              </div>
+            </div>
+            <label class="field span-2">
+              <span>Description</span>
+              <textarea name="description" rows="3" placeholder="Scope, commercial terms, attach target…"></textarea>
+            </label>
+            <label class="field">
+              <span>Next action</span>
+              <input type="text" name="nextAction" placeholder="Immediate next step">
+            </label>
+            <label class="field">
+              <span>Next action due</span>
+              <input type="date" name="nextActionDue">
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn danger ghost" id="delete-project-btn" hidden>Delete project</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn ghost" data-close="project-modal">Cancel</button>
+          <button type="submit" class="btn primary">Save project</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Account / Company Modal -->
+  <dialog id="account-modal" class="modal modal-wide">
+    <div id="account-form-home">
+      <form id="account-form" class="modal-card">
+        <input type="hidden" name="id" value="">
+        <input type="hidden" name="contact" value="">
+        <input type="hidden" name="email" value="">
+        <div class="modal-header">
+          <h2 id="account-modal-title">New company</h2>
+          <div class="modal-header-actions">
+            <button type="button" class="btn secondary sm" id="account-log-meeting-btn" hidden>Log meeting</button>
+            <button type="button" class="btn ghost sm" data-close="account-modal">✕</button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <!-- Dynamic installer / pacing / CDP banners -->
+          <div id="account-installer-profile"></div>
+          <div id="account-pacing-panel"></div>
+          <div id="account-cdp-panel"></div>
+
+          <div class="form-grid-2">
+            <label class="field span-2">
+              <span>Company name *</span>
+              <input type="text" name="name" required placeholder="Company or installer name">
+            </label>
+            <label class="field">
+              <span>Company type</span>
+              <select name="companyType">
+                <option value="Company">Company</option>
+                <option value="Prospect Company">Prospect Company</option>
+                <option value="Certified Installer">Certified Installer</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Tier</span>
+              <select name="tier">
+                <option value="Strategic">Strategic</option>
+                <option value="Growth" selected>Growth</option>
+                <option value="Emerging">Emerging</option>
+                <option value="Prospect">Prospect</option>
+                <option value="Certified">Certified</option>
+                <option value="Premium">Premium</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Segment</span>
+              <select name="segment">
+                <option value="Residential Builder">Residential Builder</option>
+                <option value="Social Housing">Social Housing</option>
+                <option value="Retailer">Retailer</option>
+                <option value="Retail / Multifamily">Retail / Multifamily</option>
+                <option value="Energy Provider">Energy Provider</option>
+                <option value="Utility / Grid">Utility / Grid</option>
+                <option value="DNO">DNO</option>
+                <option value="Telecoms">Telecoms</option>
+                <option value="Fleet / Mobility">Fleet / Mobility</option>
+                <option value="Distributor">Distributor</option>
+                <option value="Lender">Lender</option>
+                <option value="Installer / Channel">Installer / Channel</option>
+                <option value="Certified Installer">Certified Installer</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Account manager *</span>
+              <select name="owner" id="account-owner-select"></select>
+            </label>
+            <label class="field">
+              <span>Region</span>
+              <input type="text" name="region" placeholder="UK / National / South East / Scotland">
+            </label>
+            <label class="field">
+              <span>Route to market</span>
+              <select name="routeId" id="account-route-select"></select>
+            </label>
+            <label class="field">
+              <span>Website</span>
+              <input type="url" name="website" placeholder="https://…">
+            </label>
+            <label class="field">
+              <span>Primary phone</span>
+              <input type="tel" name="phone" placeholder="+44 …">
+            </label>
+
+            <!-- Installer-only fields -->
+            <label class="field installer-only-field" hidden>
+              <span>Account Master ID (AX / Tesla ID)</span>
+              <input type="text" name="accountMasterId" placeholder="UUID / AX account ID">
+            </label>
+            <label class="field installer-only-field" hidden>
+              <span>Certification status</span>
+              <input type="text" name="certificationStatus" placeholder="Certified / Pending / Not certified">
+            </label>
+            <label class="field installer-only-field" hidden>
+              <span>Registered postcode</span>
+              <input type="text" name="registeredPostcode" placeholder="e.g. SW1A 1AA">
+            </label>
+            <label class="field installer-only-field" hidden>
+              <span>Premium installer</span>
+              <select name="premiumInstaller">
+                <option value="">— Unknown —</option>
+                <option value="Yes">Yes (Premium)</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+            <div class="field installer-only-field" hidden>
+              <span>Date added</span>
+              <div class="date-parts-row">
+                <select name="dateAddedDay" id="date-added-day" aria-label="Day"><option value="">DD</option></select>
+                <select name="dateAddedMonth" aria-label="Month">
+                  <option value="">MM</option>
+                  <option value="01">Jan</option><option value="02">Feb</option><option value="03">Mar</option>
+                  <option value="04">Apr</option><option value="05">May</option><option value="06">Jun</option>
+                  <option value="07">Jul</option><option value="08">Aug</option><option value="09">Sep</option>
+                  <option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+                </select>
+                <select name="dateAddedYear" id="date-added-year" aria-label="Year"><option value="">YYYY</option></select>
+              </div>
+            </div>
+            <label class="field installer-only-field" hidden>
+              <span>Coverage scope</span>
+              <select name="coverageScope">
+                <option value="">— Unspecified —</option>
+                <option value="National">National</option>
+                <option value="Regional">Regional</option>
+                <option value="Local">Local</option>
+              </select>
+            </label>
+            <label class="field installer-only-field" hidden>
+              <span>Coverage area</span>
+              <input type="text" name="coverage" placeholder="Counties / regions covered">
+            </label>
+            <label class="field installer-only-field" hidden>
+              <span>Finance offer</span>
+              <input type="text" name="financeOffer" placeholder="e.g. 0% APR / BNPL">
+            </label>
+            <label class="field installer-only-field" hidden>
+              <span>Finance partner</span>
+              <input type="text" name="financePartner" placeholder="e.g. Novuna / Propensio">
+            </label>
+            <label class="field installer-only-field" hidden>
+              <span>Training notes</span>
+              <input type="text" name="trainingNotes" placeholder="Training date / notes">
+            </label>
+            <label class="field installer-only-field" hidden>
+              <span>2023 reported volume</span>
+              <input type="number" name="volume2023" min="0" step="1">
+            </label>
+            <label class="field installer-only-field" hidden>
+              <span>2024 reported volume</span>
+              <input type="number" name="volume2024" min="0" step="1">
+            </label>
+            <label class="field installer-only-field" hidden>
+              <span>2025 reported volume</span>
+              <input type="number" name="volume2025" min="0" step="1">
+            </label>
+
+            <!-- Focus products + optional monthly units -->
+            <div class="field span-2">
+              <span>Focus products *</span>
+              <div class="focus-products-grid">
+                <div class="focus-product-row">
+                  <label><input type="checkbox" name="products" value="Powerwall" data-focus-product> Powerwall</label>
+                  <span class="focus-units-field" hidden><input type="number" min="0" data-product-units="Powerwall" placeholder="units/mo"></span>
+                </div>
+                <div class="focus-product-row">
+                  <label><input type="checkbox" name="products" value="Wall Connector" data-focus-product> Wall Connector</label>
+                  <span class="focus-units-field" hidden><input type="number" min="0" data-product-units="Wall Connector" placeholder="units/mo"></span>
+                </div>
+                <div class="focus-product-row">
+                  <label><input type="checkbox" name="products" value="Tesla Electric" data-focus-product> Tesla Electric</label>
+                  <span class="focus-units-field" hidden><input type="number" min="0" data-product-units="Tesla Electric" placeholder="units/mo"></span>
+                </div>
+                <div class="focus-product-row">
+                  <label><input type="checkbox" name="products" value="VPP" data-focus-product> VPP</label>
+                  <span class="focus-units-field" hidden><input type="number" min="0" data-product-units="VPP" placeholder="units/mo"></span>
+                </div>
+                <div class="focus-product-row">
+                  <label><input type="checkbox" name="products" value="Motors" data-focus-product> Motors</label>
+                  <span class="focus-units-field" hidden><input type="number" min="0" data-product-units="Motors" placeholder="units/mo"></span>
+                </div>
+                <div class="focus-product-row">
+                  <label><input type="checkbox" name="products" value="Full Ecosystem" data-focus-product> Full Ecosystem</label>
+                  <span class="focus-units-field" hidden><input type="number" min="0" data-product-units="Full Ecosystem" placeholder="units/mo"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field span-2">
+              <span>UK Market categories</span>
+              <div class="check-grid">
+                <label><input type="checkbox" name="marketCategories" value="new-build"> New Build</label>
+                <label><input type="checkbox" name="marketCategories" value="social-housing"> Social Housing</label>
+                <label><input type="checkbox" name="marketCategories" value="retailers"> Retailers</label>
+                <label><input type="checkbox" name="marketCategories" value="energy-providers"> Energy Providers</label>
+                <label><input type="checkbox" name="marketCategories" value="telecoms"> Telecoms</label>
+                <label><input type="checkbox" name="marketCategories" value="motors-b2b"> Motors B2B</label>
+                <label><input type="checkbox" name="marketCategories" value="distributors"> Distributors</label>
+                <label><input type="checkbox" name="marketCategories" value="dnos"> DNO</label>
+                <label><input type="checkbox" name="marketCategories" value="warmer-homes"> Warmer Homes Plan</label>
+              </div>
+            </div>
+
+            <label class="field span-2">
+              <span>Account notes</span>
+              <textarea name="notes" rows="3" placeholder="Commercial context, decision makers, target rationale…"></textarea>
+            </label>
+          </div>
+
+          <!-- Contacts section -->
+          <div class="form-section">
+            <div class="form-section-head">
+              <h3>Contacts</h3>
+              <button type="button" class="btn secondary sm" id="add-account-contact-btn">+ Add contact</button>
+            </div>
+            <div id="account-contacts-list"></div>
+          </div>
+
+          <!-- Linked certified installers (for company accounts) -->
+          <div class="form-section" id="account-linked-installers-section">
+            <div class="form-section-head">
+              <h3>Linked Certified Installers</h3>
+              <button type="button" class="btn secondary sm" id="add-linked-installer-btn">+ Link installer</button>
+            </div>
+            <div id="account-linked-installers-list"></div>
+          </div>
+
+          <!-- Reverse linked accounts (for installers) -->
+          <div class="form-section" id="account-linked-from-section" hidden>
+            <div class="form-section-head">
+              <h3>Linked from Key Accounts</h3>
+            </div>
+            <div id="account-linked-from-list"></div>
+          </div>
+
+          <!-- Opportunities section -->
+          <div class="form-section">
+            <div class="form-section-head">
+              <h3>Opportunities</h3>
+              <button type="button" class="btn secondary sm" id="add-account-opportunity-btn">+ Add opportunity</button>
+            </div>
+            <div id="account-opportunities-list"></div>
+          </div>
+
+          <!-- Bolt / Grid submissions -->
+          <div class="form-section">
+            <div class="form-section-head">
+              <h3>Bolt / Tesla Grid forms</h3>
+              <div class="panel-header-actions">
+                <button type="button" class="btn secondary sm" id="open-bolt-form-btn">Open Bolt form</button>
+                <button type="button" class="btn secondary sm" id="add-bolt-submission-btn">+ Log submission</button>
+              </div>
+            </div>
+            <div id="account-bolt-list"></div>
+          </div>
+
+          <!-- Logged meetings -->
+          <div class="form-section">
+            <div class="form-section-head">
+              <h3>Meetings</h3>
+              <button type="button" class="btn secondary sm" id="account-section-log-meeting-btn" hidden>+ Log meeting</button>
+            </div>
+            <div id="account-meetings-list"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn danger ghost" id="delete-account-btn" hidden>Delete company</button>
+          <button type="button" class="btn secondary" id="account-log-meeting-footer-btn" hidden>Log meeting</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn ghost" data-close="account-modal">Close</button>
+          <button type="submit" class="btn primary">Save company</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Milestone Modal -->
+  <dialog id="milestone-modal" class="modal">
+    <div id="milestone-form-home">
+      <form id="milestone-form" class="modal-card">
+        <input type="hidden" name="id" value="">
+        <div class="modal-header">
+          <h2 id="milestone-modal-title">Add milestone</h2>
+          <button type="button" class="btn ghost sm" data-close="milestone-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <label class="field span-2">
+              <span>Milestone title *</span>
+              <input type="text" name="title" required placeholder="e.g. Sign framework agreement">
+            </label>
+            <label class="field span-2">
+              <span>Project *</span>
+              <select name="projectId" id="milestone-project-select" required></select>
+            </label>
+            <label class="field">
+              <span>Due date *</span>
+              <input type="date" name="dueDate" required>
+            </label>
+            <label class="field">
+              <span>Status</span>
+              <select name="status">
+                <option value="Upcoming">Upcoming</option>
+                <option value="In Progress">In Progress</option>
+                <option value="At Risk">At Risk</option>
+                <option value="Done">Done</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              <span>Owner</span>
+              <input type="text" name="owner" placeholder="Responsible owner">
+            </label>
+            <label class="field span-2">
+              <span>Notes</span>
+              <textarea name="notes" rows="3"></textarea>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn danger ghost" id="delete-milestone-btn" hidden>Delete milestone</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn ghost" data-close="milestone-modal">Cancel</button>
+          <button type="submit" class="btn primary">Save milestone</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Task Modal -->
+  <dialog id="task-modal" class="modal">
+    <div id="task-form-home">
+      <form id="task-form" class="modal-card">
+        <input type="hidden" name="id" value="">
+        <div class="modal-header">
+          <h2 id="task-modal-title">Assign task</h2>
+          <button type="button" class="btn ghost sm" data-close="task-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <label class="field span-2">
+              <span>Company / installer account *</span>
+              <select name="accountId" id="task-account-select" required></select>
+            </label>
+            <label class="field span-2">
+              <span>Task title *</span>
+              <input type="text" name="title" required placeholder="Follow up on Q4 forecast">
+            </label>
+            <label class="field">
+              <span>Due date</span>
+              <input type="date" name="dueDate">
+            </label>
+            <label class="field">
+              <span>Status</span>
+              <select name="status">
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Done">Done</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Owner</span>
+              <input type="text" name="owner" placeholder="Account manager">
+            </label>
+            <label class="field">
+              <span>Priority</span>
+              <select name="priority">
+                <option value="P1">P1 — Urgent</option>
+                <option value="P2" selected>P2 — Normal</option>
+                <option value="P3">P3 — Low</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              <span>Notes</span>
+              <textarea name="notes" rows="3"></textarea>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn danger ghost" id="delete-task-btn" hidden>Delete task</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn ghost" data-close="task-modal">Cancel</button>
+          <button type="submit" class="btn primary">Save task</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Meeting Log Modal -->
+  <dialog id="meeting-modal" class="modal modal-wide">
+    <div id="meeting-form-home">
+      <form id="meeting-form" class="modal-card">
+        <input type="hidden" name="id" id="meeting-record-id" value="">
+        <div class="modal-header">
+          <h2>Log meeting &amp; Tesla Grid handoff</h2>
+          <button type="button" class="btn ghost sm" data-close="meeting-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <!-- Chosen company summary -->
+          <div id="meeting-chosen-company" class="meeting-chosen-bar" hidden>
+            <div>
+              <strong id="meeting-chosen-company-name"></strong>
+              <span id="meeting-chosen-company-meta" class="muted small"></span>
+            </div>
+            <button type="button" class="btn ghost sm" id="meeting-change-company-btn">Change company</button>
+          </div>
+
+          <div id="meeting-company-picker" class="field">
+            <span>Company / prospect account</span>
+            <select name="accountId" id="meeting-account-select"></select>
+            <div id="meeting-company-help" class="field-hint"></div>
+          </div>
+
+          <div class="form-grid-2">
+            <label class="field span-2">
+              <span>Meeting subject *</span>
+              <input type="text" name="subject" required placeholder="e.g. Q4 Powerwall 3 forecast &amp; promotional support">
+            </label>
+            <label class="field">
+              <span>Date *</span>
+              <input type="date" name="meetingDate" required>
+            </label>
+            <label class="field">
+              <span>Meeting type</span>
+              <select name="meetingType">
+                <option value="Partner / channel">Partner / channel</option>
+                <option value="Account review">Account review</option>
+                <option value="Discovery / intro">Discovery / intro</option>
+                <option value="Commercial / pricing">Commercial / pricing</option>
+                <option value="Technical / training">Technical / training</option>
+                <option value="Site visit">Site visit</option>
+                <option value="Phone / Teams call">Phone / Teams call</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Product</span>
+              <select name="product">
+                <option value="Powerwall">Powerwall</option>
+                <option value="Wall Connector">Wall Connector</option>
+                <option value="Tesla Electric">Tesla Electric</option>
+                <option value="VPP">VPP</option>
+                <option value="Motors">Motors</option>
+                <option value="Full Ecosystem">Full Ecosystem</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Project (optional)</span>
+              <select name="projectId" id="meeting-project-select"></select>
+            </label>
+            <label class="field span-2">
+              <span>Route to market</span>
+              <select name="routeId" id="meeting-route-select"></select>
+            </label>
+          </div>
+
+          <!-- Topics covered -->
+          <div class="form-section">
+            <div class="form-section-head"><h3>Topics covered</h3></div>
+            <div id="meeting-topics-grid" class="check-grid">
+              <label><input type="checkbox" name="meetingTopic" value="Volume & Forecast"> Volume &amp; Forecast</label>
+              <label><input type="checkbox" name="meetingTopic" value="Pricing & Tier"> Pricing &amp; Tier</label>
+              <label><input type="checkbox" name="meetingTopic" value="Powerwall 3 / PW3X"> Powerwall 3 / PW3X</label>
+              <label><input type="checkbox" name="meetingTopic" value="Wall Connector"> Wall Connector</label>
+              <label><input type="checkbox" name="meetingTopic" value="Tesla Electric / VPP"> Tesla Electric / VPP</label>
+              <label><input type="checkbox" name="meetingTopic" value="Finance / Consumer Offer"> Finance / Consumer Offer</label>
+              <label><input type="checkbox" name="meetingTopic" value="Training & Certification"> Training &amp; Certification</label>
+              <label><input type="checkbox" name="meetingTopic" value="Marketing & Co-op"> Marketing &amp; Co-op</label>
+              <label><input type="checkbox" name="meetingTopic" value="Supply & Logistics"> Supply &amp; Logistics</label>
+              <label><input type="checkbox" name="meetingTopic" value="Other" id="meeting-topic-other"> Other</label>
+            </div>
+            <div id="meeting-topic-other-field" class="field" style="margin-top:0.5rem" hidden>
+              <span>Specify other topic</span>
+              <input type="text" id="meeting-topics-other" placeholder="Describe topic">
+            </div>
+          </div>
+
+          <!-- People pickers -->
+          <div class="form-section">
+            <div class="form-section-head">
+              <h3>Company contacts</h3>
+              <button type="button" class="btn secondary sm" id="meeting-toggle-new-contact-btn">+ Quick add contact</button>
+            </div>
+            <div id="meeting-contacts-hint" class="muted small"></div>
+            <div id="meeting-contacts-list"></div>
+            <div id="meeting-new-contact-panel" class="inline-subpanel" hidden>
+              <div class="form-grid-3">
+                <input type="text" id="meeting-new-contact-name" placeholder="Name *">
+                <input type="text" id="meeting-new-contact-role" placeholder="Role / title">
+                <input type="email" id="meeting-new-contact-email" placeholder="Email">
+              </div>
+              <div class="inline-subpanel-actions">
+                <button type="button" class="btn primary sm" id="meeting-save-new-contact-btn">Add contact</button>
+                <button type="button" class="btn ghost sm" id="meeting-cancel-new-contact-btn">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-head"><h3>Tesla attendees</h3></div>
+            <div id="meeting-tesla-attendees-list"></div>
+            <div class="inline-add-row">
+              <input type="text" id="meeting-custom-tesla-name" placeholder="Add another Tesla attendee…">
+              <button type="button" class="btn secondary sm" id="meeting-add-custom-tesla-btn">Add</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Attendees summary</span>
+            <input type="text" name="attendees" placeholder="Auto-filled from selected people">
+          </label>
+
+          <label class="field">
+            <span>Meeting notes / outcome</span>
+            <textarea name="notes" rows="4" placeholder="Key takeaways, blockers, commitments…"></textarea>
+          </label>
+
+          <div class="form-section">
+            <label class="field">
+              <span>Next steps</span>
+              <textarea name="nextSteps" id="meeting-next-steps" rows="2" placeholder="Agreed follow-ups…"></textarea>
+            </label>
+            <label class="inline-check">
+              <input type="checkbox" id="meeting-allocate-todo"> Allocate a follow-up to-do task
+            </label>
+            <div id="meeting-todo-fields" class="form-grid-3" style="margin-top:0.5rem" hidden>
+              <label class="field">
+                <span>Assignee</span>
+                <select id="meeting-todo-owner"></select>
+              </label>
+              <label class="field">
+                <span>Due date</span>
+                <input type="date" id="meeting-todo-due">
+              </label>
+              <label class="field">
+                <span>Task title (optional)</span>
+                <input type="text" id="meeting-todo-title" placeholder="Defaults to next steps">
+              </label>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Generated Grid summary</span>
+            <textarea name="summary" id="meeting-summary" rows="5" readonly></textarea>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn ghost" id="copy-meeting-summary-btn">Copy summary</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn ghost" data-close="meeting-modal">Close</button>
+          <button type="button" class="btn secondary" id="save-meeting-btn">Save &amp; Update</button>
+          <button type="submit" class="btn primary">Save &amp; Open Grid</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Share & Team Settings Modal -->
+  <dialog id="share-modal" class="modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Team share &amp; settings</h2>
+        <button type="button" class="btn ghost sm" data-close="share-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Shared team portfolio JSON URL</span>
+          <input type="text" id="team-data-url-input" placeholder="./data/team-portfolio.json">
+          <span class="field-hint">Relative path or internal SharePoint / LAN URL for shared portfolio sync.</span>
+        </label>
+        <div style="margin:0.5rem 0 1rem">
+          <button type="button" class="btn primary sm" id="save-team-url-btn">Save URL &amp; Sync</button>
+        </div>
+        <label class="field">
+          <span>Team invite message</span>
+          <textarea id="invite-message" rows="8" readonly></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn ghost sm" id="open-deploy-docs-btn">Deployment guide</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn secondary" id="copy-invite-btn">Copy invite</button>
+        <button type="button" class="btn ghost" data-close="share-modal">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Route Node Modal -->
+  <dialog id="route-node-modal" class="modal">
+    <form id="route-node-form" class="modal-card">
+      <input type="hidden" name="id" value="">
+      <div class="modal-header">
+        <h2 id="route-node-modal-title">Add route node</h2>
+        <button type="button" class="btn ghost sm" data-close="route-node-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Parent node</span>
+          <select name="parentId" id="route-node-parent"></select>
+        </label>
+        <label class="field">
+          <span>Node name *</span>
+          <input type="text" name="label" required placeholder="e.g. Regional Solar Distributors">
+        </label>
+        <label class="field">
+          <span>Kind</span>
+          <select name="kind">
+            <option value="channel">Channel</option>
+            <option value="product">Product</option>
+            <option value="segment">Segment</option>
+            <option value="enabler">Enabler</option>
+          </select>
+        </label>
+        <div class="field">
+          <span>Products</span>
+          <div class="check-grid">
+            <label><input type="checkbox" name="routeProducts" value="Powerwall"> Powerwall</label>
+            <label><input type="checkbox" name="routeProducts" value="Wall Connector"> Wall Connector</label>
+            <label><input type="checkbox" name="routeProducts" value="Tesla Electric"> Tesla Electric</label>
+            <label><input type="checkbox" name="routeProducts" value="VPP"> VPP</label>
+            <label><input type="checkbox" name="routeProducts" value="Motors"> Motors</label>
+            <label><input type="checkbox" name="routeProducts" value="Full Ecosystem"> Full Ecosystem</label>
+          </div>
+        </div>
+        <label class="field">
+          <span>Notes</span>
+          <textarea name="notes" rows="3"></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn ghost" data-close="route-node-modal">Cancel</button>
+        <button type="submit" class="btn primary" id="route-node-save-btn">Add node</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Certified Installer Sync Modal -->
+  <dialog id="installer-sync-modal" class="modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Certified Installer &amp; Insights sync</h2>
+        <button type="button" class="btn ghost sm" data-close="installer-sync-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-section">
+          <h3>UK Certified Installer Master List</h3>
+          <p id="installer-sync-status" class="muted small"></p>
+          <div class="toolbar-row" style="margin-top:0.5rem">
+            <a id="installer-master-list-link" href="#" target="_blank" rel="noopener noreferrer" class="btn secondary sm">Open SharePoint master list</a>
+            <button type="button" class="btn primary sm" id="installer-run-check-btn">Run check now</button>
+            <button type="button" class="btn ghost sm" id="installer-ack-check-btn">Mark checked</button>
+          </div>
+          <label class="field" style="margin-top:0.75rem">
+            <span>Import exported CSV / JSON master list</span>
+            <input type="file" id="installer-import-input" accept=".csv,.json,text/csv,application/json">
+          </label>
+        </div>
+
+        <div class="form-section">
+          <h3>Tesla Insights UK Sites</h3>
+          <p id="installer-insights-status" class="muted small"></p>
+          <div class="toolbar-row" style="margin-top:0.5rem">
+            <a id="installer-insights-link" href="https://tesla-insights.tesla.com/allsites" target="_blank" rel="noopener noreferrer" class="btn secondary sm">Open Tesla Insights</a>
+            <button type="button" class="btn ghost sm danger" id="installer-insights-clear-btn">Reset to bundled</button>
+          </div>
+          <label class="field" style="margin-top:0.75rem">
+            <span>Import Insights CSV / JSON</span>
+            <input type="file" id="installer-insights-import-input" accept=".csv,.json,text/csv,application/json">
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn ghost" data-close="installer-sync-modal">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Current Targets Progress Modal -->
+  <dialog id="targets-progress-modal" class="modal">
+    <form id="targets-progress-form" class="modal-card">
+      <div class="modal-header">
+        <h2>Update current targets progress</h2>
+        <button type="button" class="btn ghost sm" data-close="targets-progress-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Q4 2026 actual units</span>
+          <input type="number" name="q4_2026_actual" min="0" step="1" placeholder="Leave blank to use Power BI pacing">
+          <span class="field-hint" data-hint="q4"></span>
+        </label>
+        <label class="field">
+          <span>Q1 2027 pipeline secured (%)</span>
+          <input type="number" name="q1_2027_secure_pct" min="0" max="100" step="1" placeholder="e.g. 45">
+          <span class="field-hint" data-hint="pipeline"></span>
+        </label>
+        <label class="field">
+          <span>E.ON Next Services Q3 installs</span>
+          <input type="number" name="eon_q3_installs" min="0" step="1" placeholder="e.g. 120">
+          <span class="field-hint" data-hint="eon"></span>
+        </label>
+        <label class="field">
+          <span>Notes</span>
+          <textarea name="notes" rows="2"></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn ghost" data-close="targets-progress-modal">Cancel</button>
+        <button type="submit" class="btn primary">Save progress</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- UK Actual Sales Modal -->
+  <dialog id="uk-sales-modal" class="modal">
+    <form id="uk-sales-form" class="modal-card">
+      <div class="modal-header">
+        <h2>Update UK actual sales</h2>
+        <button type="button" class="btn ghost sm" data-close="uk-sales-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted small">
+          Enter verified UK quarter figures from
+          <a id="uk-sales-report-link" href="#" target="_blank" rel="noopener noreferrer">Power BI</a>
+          or paste a CSV/JSON export below.
+        </p>
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Quarter</span>
+            <select name="quarter">
+              <option value="1">Q1</option>
+              <option value="2">Q2</option>
+              <option value="3">Q3</option>
+              <option value="4" selected>Q4</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Year</span>
+            <input type="number" name="year" min="2020" max="2035" value="2026">
+          </label>
+          <label class="field">
+            <span>Actual sales</span>
+            <input type="text" name="actual" placeholder="e.g. 6718">
+          </label>
+          <label class="field">
+            <span>Currency</span>
+            <select name="currency">
+              <option value="GBP" selected>GBP (£)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="USD">USD ($)</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Or paste Power BI CSV / JSON</span>
+          <textarea name="paste" rows="3" placeholder="Paste exported text here…"></textarea>
+        </label>
+        <div class="toolbar-row">
+          <button type="button" class="btn secondary sm" id="uk-sales-apply-paste-btn">Parse paste</button>
+          <label class="btn ghost sm">
+            Load file
+            <input type="file" id="uk-sales-file" accept=".csv,.json,.txt" hidden>
+          </label>
+          <button type="button" class="btn ghost sm" id="uk-sales-open-report-btn">Open Power BI</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn danger ghost" id="uk-sales-clear-btn">Clear saved</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn ghost" data-close="uk-sales-modal">Cancel</button>
+        <button type="submit" class="btn primary">Save actual</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Link Certified Installer Modal -->
+  <dialog id="link-ci-modal" class="modal">
+    <form id="link-ci-form" class="modal-card">
+      <input type="hidden" name="accountId" id="link-ci-account-id" value="">
+      <input type="hidden" name="targetId" value="">
+      <input type="hidden" name="market" value="">
+      <div class="modal-header">
+        <h2 id="link-ci-modal-title">Link Certified Installer</h2>
+        <button type="button" class="btn ghost sm" data-close="link-ci-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="link-ci-account-label" class="muted small"></p>
+        <label class="field">
+          <span>Certified installer *</span>
+          <select name="installerAccountId" id="link-ci-installer-select" required></select>
+        </label>
+        <label class="field">
+          <span>Relationship</span>
+          <select name="relationship" id="link-ci-relationship-select"></select>
+        </label>
+        <label class="field">
+          <span>Notes</span>
+          <textarea name="notes" id="link-ci-notes" rows="2"></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn ghost sm" id="link-ci-open-account-btn">Open full account</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn ghost" data-close="link-ci-modal">Cancel</button>
+        <button type="submit" class="btn primary">Link installer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Tesla Grid Paste / Bookmarklet Assist Modal -->
+  <dialog id="grid-paste-modal" class="modal modal-wide">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Tesla Grid prefill handoff</h2>
+        <button type="button" class="btn ghost sm" data-close="grid-paste-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="grid-paste-meeting-meta" class="muted small"></p>
+        <p id="grid-paste-status" class="small"></p>
+        <div id="grid-prefill-map" class="grid-prefill-map"></div>
+        <label class="field">
+          <span>Meeting summary</span>
+          <textarea id="grid-paste-summary" rows="6" readonly></textarea>
+        </label>
+        <div class="toolbar-row">
+          <a id="grid-fill-bookmarklet" href="#" class="btn secondary sm">Fill GPP → Grid (bookmarklet)</a>
+          <button type="button" class="btn secondary sm" id="grid-paste-copy-btn">Copy prefill</button>
+          <button type="button" class="btn secondary sm" id="grid-paste-copy-script-btn">Copy console fill script</button>
+          <button type="button" class="btn primary sm" id="grid-paste-open-btn">Open Grid tab</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn ghost" data-close="grid-paste-modal">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <!-- Config & lightweight data bundles (work on both http:// and file://) -->
+  <script src="config.js"></script>
+  <script src="data/tesla-pricing-aug26.js"></script>
+  <script src="data/uk-actual-sales-data.js"></script>
+  <script src="data/uk-ci-delivered-2026-data.js"></script>
+  <script src="data/uk-ci-pacing-data.js"></script>
+  <script src="data/uk-ci-reported-quarters-data.js"></script>
+  <script src="data/uk-ci-volume-2026-data.js"></script>
+
+  <!-- Supporting portal modules -->
+  <script src="routes-to-market.js"></script>
+  <script src="installers.js"></script>
+  <script src="installer-map.js"></script>
+
+  <!-- Main application (deferred-loads large CI / Insights / MCS bundles after initial paint) -->
+  <script src="app.js"></script>
 </body>
 </html>

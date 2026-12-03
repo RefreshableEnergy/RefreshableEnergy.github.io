@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "sourceFile": "Tesla Pricing List Aug 26.xlsx",
+  "sourceSheet": "PW3 Price List Main / Tier Pricing 2026",
+  "currency": "GBP",
+  "vatNote": "All unit prices exclude VAT",
+  "updatedLabel": "Aug / Oct 2026 price list",
+  "defaultPwTier": 3,
+  "tiers": {
+    "1": {
+      "label": "Tier 1 (50–74 pa)",
+      "pw3": 4250,
+      "pw3x": 3400
+    },
+    "2": {
+      "label": "Tier 2 (75–149 pa)",
+      "pw3": 4150,
+      "pw3x": 3300
+    },
+    "3": {
+      "label": "Tier 3 (150+ pa)",
+      "pw3": 4050,
+      "pw3x": 3250
+    },
+    "4": {
+      "label": "Tier 4",
+      "pw3": 3960,
+      "pw3x": 3160
+    },
+    "5": {
+      "label": "Tier 5",
+      "pw3": 3890,
+      "pw3x": 3090
+    },
+    "msrp": {
+      "label": "MSRP",
+      "pw3": 5000,
+      "pw3x": 4000
+    }
+  },
+  "products": [
+    {
+      "id": "pw3",
+      "label": "Powerwall 3 (PW3)",
+      "shortLabel": "PW3",
+      "family": "Powerwall",
+      "partCode": "1707000-31-J",
+      "description": "Powerwall 3 11.04kW inverter · 13.5kWh battery",
+      "unitPrice": 4050,
+      "tiered": true,
+      "tierField": "pw3",
+      "moq": 5
+    },
+    {
+      "id": "pw3x",
+      "label": "PW3X (DC Expansion)",
+      "shortLabel": "PW3X",
+      "family": "Powerwall",
+      "partCode": "1807000-20-B",
+      "description": "Powerwall 3 DC expansion battery",
+      "unitPrice": 3250,
+      "tiered": true,
+      "tierField": "pw3x",
+      "moq": 3
+    },
+    {
+      "id": "gateway",
+      "label": "Backup Gateway 2",
+      "shortLabel": "Gateway",
+      "family": "Powerwall",
+      "partCode": "1152100-13-J",
+      "description": "Tesla Backup Gateway 2 bundle (TN/TT, 1PH/3PH) with Solar CT",
+      "unitPrice": 600,
+      "tiered": false,
+      "moq": 1
+    },
+    {
+      "id": "wall-connector",
+      "label": "Wall Connector Gen 3",
+      "shortLabel": "Wall Connector",
+      "family": "Wall Connector",
+      "partCode": "1529455-02-D",
+      "description": "Wall Connector Gen 3 EV charging",
+      "unitPrice": 305,
+      "tiered": false,
+      "moq": 1
+    },
+    {
+      "id": "trm-1ph",
+      "label": "TRM — single phase",
+      "shortLabel": "TRM 1PH",
+      "family": "Wall Connector",
+      "partCode": "2083764-00-C",
+      "description": "Tesla Remote Meter kit (single phase, c/w RS485 harness)",
+      "unitPrice": 83.67,
+      "tiered": false,
+      "moq": 1,
+      "notes": "Tier 1–3 list; Tier 4–5 £75.30"
+    },
+    {
+      "id": "trm-3ph",
+      "label": "TRM — three phase",
+      "shortLabel": "TRM 3PH",
+      "family": "Wall Connector",
+      "partCode": "2302439-00-A",
+      "description": "Tesla Remote Meter kit (three phase, 3 × CT)",
+      "unitPrice": 111.8,
+      "tiered": false,
+      "moq": 1,
+      "notes": "Tier 1–3 list; Tier 4–5 £100.30"
+    }
+  ]
+}

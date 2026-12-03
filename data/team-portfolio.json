@@ -1,0 +1,83 @@
+{
+  "version": 2,
+  "currency": "GBP",
+  "updatedAt": "2026-11-03",
+  "updatedBy": "restore-barratt-redrow",
+  "notes": "Barratt Redrow opportunity restored to Engage (prior Lost record was not in repo/localStorage dumps). Merge carefully with any newer team exports.",
+  "accounts": [
+    {
+      "id": "f8bb3074-d577-4ef7-a483-abce71e80795",
+      "name": "Barratt Redrow",
+      "companyType": "Company",
+      "segment": "Residential Builder",
+      "tier": "Strategic",
+      "marketCategories": ["new-build"],
+      "region": "National",
+      "routeId": "rtm-newbuild",
+      "website": "https://www.barrattredrow.co.uk",
+      "products": ["Powerwall", "Wall Connector"],
+      "owner": "",
+      "accountManager": "",
+      "notes": "UK Housebuilders target list · Tier 1\nSegment: National volume\nCompletions (latest reported): 16,565\nTurnover / revenue: £5,578.3m\nWhy target: National footprint and FHS readiness; show-home + house-type specification at scale; multi-brand outlet network.\nPW priority: High · WC priority: High",
+      "contacts": [
+        {
+          "id": "hb-barratt-redrow-kc1",
+          "name": "",
+          "role": "Group Technical leadership (Barratt Redrow)",
+          "email": "",
+          "phone": "",
+          "linkedInUrl": "https://www.linkedin.com/search/results/people/?keywords=Group+Technical+leadership+%28Barratt+Redrow%29+Barratt+Redrow+United+Kingdom&origin=GLOBAL_SEARCH_HEADER",
+          "primary": true,
+          "emailHint": "firstname.lastname@barrattredrow.co.uk",
+          "notes": "Confirm current Group Technical / Sustainability leads on LinkedIn after Barratt–Redrow combination."
+        }
+      ],
+      "contact": "",
+      "email": "",
+      "phone": "",
+      "linkedInstallers": [],
+      "boltSubmissions": [],
+      "opportunities": [
+        {
+          "id": "d9c2deba-2172-426c-a31d-559e0b449ed3",
+          "projectName": "Barratt Redrow — New Build Powerwall & Wall Connector",
+          "productTypes": ["Powerwall", "Wall Connector"],
+          "productType": "Powerwall",
+          "priceTier": 3,
+          "units": 0,
+          "unitPrice": 4050,
+          "lines": [
+            {
+              "id": "f98dfc8f-1c10-4d0a-90be-b3b263983588",
+              "productId": "pw3",
+              "productType": "pw3",
+              "units": 0,
+              "unitPrice": 4050,
+              "lineValue": 0
+            },
+            {
+              "id": "689a15eb-3033-4910-af7e-0bd6cb24e7af",
+              "productId": "wall-connector",
+              "productType": "wall-connector",
+              "units": 0,
+              "unitPrice": 305,
+              "lineValue": 0
+            }
+          ],
+          "potentialValue": 0,
+          "probability": 40,
+          "status": "Engage",
+          "notes": "Restored to active pipeline (was reported Lost; prior stage/value not recoverable from storage).\nWhy target: National footprint and FHS readiness; show-home + house-type specification at scale; multi-brand outlet network.",
+          "projectId": "",
+          "createdAt": "2026-11-03"
+        }
+      ],
+      "createdAt": "2026-11-03"
+    }
+  ],
+  "projects": [],
+  "milestones": [],
+  "meetings": [],
+  "gridSubmissions": [],
+  "tasks": []
+}

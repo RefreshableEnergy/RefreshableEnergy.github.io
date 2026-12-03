@@ -1,0 +1,35 @@
+/* User-provided Power BI UK 2026 Q4 pacing. Units, not GBP. Not a delivered actual. */
+window.GPP_UK_ACTUAL_SALES = {
+  quarter: 4,
+  year: 2026,
+  country: "UK",
+  actualSales: null,
+  actualUnits: null,
+  q4PacingUnits: 6718,
+  pacing: 6718,
+  forecast: 7161,
+  hqTarget: 8104,
+  forecastPct: 95,
+  hqPacingPct: 84,
+  runOut: 3075,
+  weeklyP50: 0,
+  currency: "GBP",
+  unit: "units",
+  updatedAt: "2026-11-12",
+  source:
+    "https://app.powerbi.com/groups/me/apps/00c62f12-b162-4609-a9f9-46ed607fdb56/reports/41211d46-2842-464b-8df3-e051f0447c5c/d6e9fb307096305235c6?redirectedFromSignup=1&experience=power-bi",
+  report: "Sales Pacing, EMEA Energy - Residential Channel",
+  filters: "Country GB, Year 2026, Quarter 4, PW Type All, Month All, Order Status All",
+  orderToForecast: {
+    page: "Order To Forecast",
+    country: "United Kingdom",
+    quarter: 4,
+    year: 2026,
+    forecast: 7248,
+    pacing: 6463,
+    forecastPct: 89,
+    note: "Linked page total. Partner order-to-forecast cut, not the Sales Pacing actual used on Current Targets.",
+  },
+  notes:
+    "User-provided Power BI UK 2026 Q4 pacing is 6,718 units. Not a delivered actual. No Q1–Q3 figures were supplied with this figure.",
+};
